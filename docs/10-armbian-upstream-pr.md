@@ -24,12 +24,13 @@
 В папке [upstream-armbian/](file:///c:/ai_projects/linux_works/upstream-armbian/) уже лежат готовые файлы с вашим `BOARD_MAINTAINER="ga222nky"` и `Signed-off-by: ga222nky <gmnie@ya.ru>`:
 
 - `upstream-armbian/armbian-build/config/boards/firefly-roc-rk3588-rt.csc`
-  - по сравнению с локальным оверлеем убран `DEFAULT_CONSOLE="serial"` (используется стандартный dual console для совместимости с HDMI + UART2),
-  - `KERNEL_TARGET="edge,vendor"`, `KERNEL_TEST_TARGET="edge"`.
-- `upstream-armbian/armbian-build/patch/kernel/rk35xx-vendor-6.1/board-firefly-roc-rk3588-rt-add-dts.patch`
+  - только ветка **`edge`** (mainline Linux 7.4), так как в `armbian/build/patch/kernel/rk35xx-vendor-6.1/README.md` запрещено класть патчи (их принимают напрямую в `armbian/linux-rockchip`);
+  - `DEFAULT_CONSOLE` не форсируется в `"serial"` (совместимость с HDMI + UART2), `SERIALCON="ttyS2"`.
 - `upstream-armbian/armbian-build/patch/kernel/archive/rockchip64-7.4/board-firefly-roc-rk3588-rt-enable-npu.patch`
-- `upstream-armbian/PR-TEMPLATE-armbian-build.md` — готовый текст Pull Request для `armbian/build`.
+- `upstream-armbian/PR-TEMPLATE-armbian-build.md` — готовый текст Pull Request для `armbian/build` по официальному шаблону.
 - `upstream-armbian/PR-TEMPLATE-armbian-github-io.md` — готовый текст Pull Request для `armbian/armbian.github.io`.
+
+*(При желании позже можно отдельно отправить DTS-патч для BSP 6.1 из `armbian-overlay/kernel/rk35xx-vendor-6.1/` в `armbian/linux-rockchip`, и после его мержа добавить `vendor` в `KERNEL_TARGET`.)*
 
 ---
 
