@@ -1,0 +1,67 @@
+id: firefly-roc-rk3588-rt
+name: Firefly ROC-RK3588-RT
+hardware_revision: "v1.0"
+soc: rk3588
+soc_variant: commercial                # commercial (RK3588, 2.4 GHz) | industrial (RK3588J, 1.6 GHz)
+arch: arm64
+ram_gb: 16
+emmc_gb: 128
+
+console:
+  uart_device: ttyS2
+  baud: 1500000
+  earlycon: uart8250,mmio32,0xfeb50000
+
+bootloader:
+  provider: uboot-mainline
+  defconfig: roc-rk3588-rt_defconfig   # для Armbian vendor используется rock-5b-rk3588_defconfig
+  idbloader_sector: 64                 # 32 KiB
+  uboot_itb_sector: 16384              # 8 MiB
+  rkbin_ddr_glob: "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v*.bin"
+  rkbin_bl31_glob: "bin/rk35/rk3588_bl31_v*.elf"
+
+kernels:
+  bsp-6.1:
+    dtb: rockchip/rk3588-roc-rt.dtb
+    dts_overlay_dir: dts/bsp-6.1
+  mainline-6.18:
+    dtb: rockchip/rk3588-roc-rt.dtb
+    dts_overlay_dir: dts/mainline-6.18
+
+storage:
+  emmc: true
+  sdcard: true
+  nvme_rootfs: true
+  maskrom_usb: true
+
+expected_hardware:
+  # Подтверждено аудитом Stage 0 (logs/serial/stage0-audit-20261229-145848.log)
+  ethernet_ports: 3
+  ethernet:
+    - iface: end0
+      bus: fe1b0000.ethernet
+      speed: 1GbE
+      driver: st_gmac
+      phy: RTL8211F
+    - iface: end1
+      bus: fe1c0000.ethernet
+      speed: 1GbE
+      driver: st_gmac
+      phy: RTL8211F
+    - iface: enP4p65s0
+      bus: "0004:41:00.0"
+      pci_id: "10ec:8125"
+      speed: 2.5GbE
+      driver: r8169
+      chip: RTL8125B
+  wifi_module: "usb-dongle:148f:7601 (Ralink MT7601U, driver mt7601u)"
+  pmic: "rk806-single (spi2.0)"
+  accelerators:
+    gpu: "mali-g610 (/dev/mali0, Valhall CSF g29p1)"
+    npu: "rknpu 0.9.8 (fdab0000.npu, /dev/dri/renderD129)"
+    vpu: "rkmpp (/dev/mpp_service: 2x rkvdec2, 2x rkvenc2, av1dec)"
+    rga: "/dev/rga"
+  display:
+    - HDMI-A-1
+    - HDMI-A-2
+    - DP-1

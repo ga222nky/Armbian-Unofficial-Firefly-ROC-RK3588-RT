@@ -1,0 +1,26 @@
+# Build outputs, backups & raw session logs
+artifacts/
+backups/
+logs/serial/session-*.log
+logs/serial/*.raw.bin
+*.raw.bin
+
+# Host-local configuration
+configs/bench.yaml
+
+# Python environments & bytecode
+**/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Disk images & archives
+*.img
+*.img.xz
+*.img.xz.sha
+*.img.zst
+*.tar.zst
+
+# OS metadata
+.DS_Store
+Thumbs.db

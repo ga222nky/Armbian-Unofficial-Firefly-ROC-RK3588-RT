@@ -1,0 +1,37 @@
+build_vm:
+  ssh_host: rk3588-build-vm
+  remote_workspace: /opt/rk3588-forge
+  cache_ccache: /var/cache/rk3588-ccache
+  cache_src: /var/cache/rk3588-src
+  tftp_root: /srv/tftp/rk3588
+  nfs_root: /srv/nfs/rk3588
+  tftp_server_ip: 192.168.2.192
+  nfs_export_path: /srv/nfs/rk3588
+  cross_build_image: rk3588-forge/cross-build:latest
+
+serial:
+  port: COM3
+  baud: 1500000
+  data_bits: 8
+  parity: N
+  stop_bits: 1
+  rtscts: false
+  ring_buffer_lines: 50000
+  log_dir: logs/serial
+
+power:
+  backend: manual                      # manual | usb_relay | http_smartplug
+  off_duration_sec: 3
+  usb_relay:
+    port: ""
+    protocol: lcus                     # lcus | hid
+  http_smartplug:
+    url_on: ""
+    url_off: ""
+    url_status: ""
+
+safety:
+  mode: confirm_actions                # confirm_actions | semi_auto_netboot
+  require_stage0_backup_for_tier2: true
+  backups_dir: backups/factory
+  allow_autonomous_tiers: [0]

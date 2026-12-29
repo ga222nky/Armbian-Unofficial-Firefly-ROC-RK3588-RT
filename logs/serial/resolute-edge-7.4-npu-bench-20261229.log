@@ -1,0 +1,45 @@
+# Ubuntu 26.04 Resolute + Mainline Linux 7.4.0 Rocket NPU (Mesa Teflon) Benchmark Log
+# Board: Firefly ROC-RK3588-RT v1.0
+# Port: COM3 @ 1500000 8N1 (ttyS2)
+# Date: 2026-12-29
+
+---ENVIRONMENT---
+Kernel   : 7.4.0-edge-rockchip64
+Python   : Python 3.14.4
+Runtime  : ai-edge-litert 2.5.0 (numpy 2.6.0)
+NPU dev  : crw-rw---- 1 root render 261, 0 /dev/accel/accel0
+Delegate : -rw-r--r-- 1 root root 11506400 Nov  9 09:34 /usr/lib/teflon/libteflon.so
+
+---BENCHMARK (50 runs, 10 warmup, 4 CPU threads)---
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Runtime : ai_edge_litert
+Model   : /opt/npu-bench/mobilenet_v1_1.0_224_quant.tflite (4.1M)
+Input   : shape=(1, 224, 224, 3) dtype=uint8
+Delegate: /usr/lib/teflon/libteflon.so
+Runs    : warmup=10, runs=50, cpu_threads=4
+
+Backend              Mean ms  Median ms    P95 ms    Min ms      FPS
+--------------------------------------------------------------------
+CPU (4T)               17.88      17.87     17.99     17.83     55.9
+NPU (Teflon)            4.68       4.71      4.91      4.33    213.7
+--------------------------------------------------------------------
+Speedup (CPU/NPU): 3.82x
+Top-1 CPU=736 NPU=736 match=True
+Top-5 overlap    : 5/5
+Abs diff         : max=11.0000, mean=0.0290
+
+---TEFLON_DEBUG=verbose SUMMARY---
+Teflon delegate: loaded rocket driver
+Operations offloaded: 28/31 supported (all 27 CONV/DWCONV + final CONV)
+CPU fallback (3): 27 AVGPOOL, 29 SQUEEZE, 30 SOFTMAX
+teflon: compiling graph: 88 tensors 27 operations (48 ms)
+teflon: compiling graph: 88 tensors 1 operations (34 ms)
+
+---DMESG (rocket / npu / iommu)---
+[    1.539982] platform fdac0000.npu: Adding to iommu group 10
+[    1.541393] platform fdad0000.npu: Adding to iommu group 11
+[    2.652172] platform fdab0000.npu: Adding to iommu group 15
+[    7.723928] [drm] Initialized rocket 0.0.0 for rknn on minor 0
+[    7.726027] rocket fdab0000.npu: Rockchip NPU core 0 version: 1179210309
+[    7.726588] rocket fdac0000.npu: Rockchip NPU core 1 version: 1179210309
+[    7.731973] rocket fdad0000.npu: Rockchip NPU core 2 version: 1179210309

@@ -1,0 +1,5 @@
+id: rkbin
+repo: https://github.com/rockchip-linux/rkbin.git
+branch: master                         # пинуется на конкретный SHA на этапе Phase 3
+ddr_glob: "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v*.bin"
+bl31_glob: "bin/rk35/rk3588_bl31_v*.elf"

@@ -1,0 +1,75 @@
+# Ubuntu 26.04 Resolute + Mainline Linux 7.4.0-edge-rockchip64 Acceleration Stack Verification Log
+# Board: Firefly ROC-RK3588-RT v1.0
+# Port: COM3 @ 1500000 8N1 (ttyS2)
+# Date: 2026-12-29
+
+---OS---
+PRETTY_NAME="Armbian-unofficial 27.02.0-trunk resolute"
+Linux firefly-roc-rk3588-rt 7.4.0-edge-rockchip64 #1 SMP PREEMPT_DYNAMIC Sun Dec 20 20:38:16 UTC 2026 aarch64 GNU/Linux
+
+---NET---
+enP4p65s0 UP 192.168.2.235/24 (default via 192.168.2.1)
+Speed: 1000Mb/s
+Duplex: Full
+Link detected: yes
+end0: Link detected: no
+end1: Link detected: no
+
+---ACCEL---
+/dev/accel/accel0 (crw-rw---- 1 root render 261, 0)
+/dev/dri/renderD128 (crw-rw---- 1 root render 226, 128)
+
+---INSTALLED PACKAGES---
+mesa-vulkan-drivers (26.2.4-1ubuntu1~26.04.1)
+vulkan-tools
+mesa-opencl-icd (26.2.4-1ubuntu1~26.04.1)
+clinfo
+mesa-utils
+mesa-teflon-delegate (26.2.4-1ubuntu1~26.04.1) -> /usr/lib/teflon/libteflon.so
+v4l-utils
+ffmpeg
+ethtool
+python3-venv
+python3-pip
+
+---VULKAN (PANVK)---
+GPU0:
+	apiVersion         = 1.4.354
+	driverVersion      = 26.2.4
+	vendorID           = 0x13b5
+	deviceID           = 0xa8670005
+	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+	deviceName         = Mali-G610 MC4
+	driverID           = DRIVER_ID_MESA_PANVK
+	driverName         = panvk
+	driverInfo         = Mesa 26.2.4-1ubuntu1~26.04.1
+	conformanceVersion = 1.4.1.2
+
+---OPENCL (RUSTICL)---
+RUSTICL_ENABLE=panfrost clinfo -l
+Platform #0: rusticl
+ `-- Device #0: Mali-G610 MC4 (Panfrost)
+
+---V4L2---
+rockchip,rk3328-vpu-dec (platform:fdb50000.video-codec):
+	/dev/video3
+	/dev/media1
+
+rockchip,rk3588-vepu121-enc (platform:fdba0000.video-codec):
+	/dev/video4
+	/dev/media2
+
+rockchip,rk3588-av1-vpu-dec (platform:fdc70000.video-codec):
+	/dev/video5
+	/dev/media3
+
+rga3 (platform:rga):
+	/dev/video0
+	/dev/video1
+
+rkvdec (platform:rkvdec):
+	/dev/video2
+	/dev/media0
+
+---TEFLON---
+/usr/lib/teflon/libteflon.so

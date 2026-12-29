@@ -1,0 +1,12 @@
+id: server
+description: "Headless server base profile (SSH, serial ttyS2@1500000, networking, AI/media CLI)"
+serial_getty:
+  device: ttyS2
+  baud: 1500000
+features:
+  - ssh
+  - networking
+  - hardware-utils
+  - containers
+  - ai-media-cli
+  - smoke-tests

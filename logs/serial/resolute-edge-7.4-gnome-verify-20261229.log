@@ -1,0 +1,57 @@
+# Ubuntu 26.04 Resolute GNOME Wayland Desktop Verification Log
+# Board: Firefly ROC-RK3588-RT v1.0
+# Port: COM3 @ 1500000 8N1 (ttyS2)
+# Date: 2026-12-29
+
+===OS===
+PRETTY_NAME="Armbian-unofficial 27.02.0-trunk resolute"
+ARMBIAN_PRETTY_NAME="Armbian-unofficial 27.02.0-trunk resolute"
+Linux firefly-roc-rk3588-rt 7.4.0-edge-rockchip64 #1 SMP PREEMPT_DYNAMIC Sun Dec 20 20:38:16 UTC 2026 aarch64 GNU/Linux
+
+===GDM/WAYLAND===
+gdm3: active
+SESSION  UID USER  SEAT  LEADER CLASS   TTY   IDLE SINCE
+      6 1000 ganky seat0 7995   user    tty2  no   -
+      7 1000 ganky -     8027   manager -     no   -
+      8 1000 ganky -     7976   user    ttyS2 no   -
+session 6: Name=ganky, Type=wayland, Active=yes, State=active
+
+===DRM/ACCEL===
+crw-rw----+ 1 root render 261,   0 Dec 29 23:38 /dev/accel/accel0
+crw-rw----+ 1 root video  226,   0 Dec 29 23:38 /dev/dri/card0
+crw-rw----+ 1 root video  226,   1 Dec 29 23:38 /dev/dri/card1
+crw-rw----+ 1 root render 226, 128 Dec 29 23:38 /dev/dri/renderD128
+-rw-r--r--  1 root root   11506400 Nov  9 09:34 /usr/lib/teflon/libteflon.so
+platform-display-subsystem-card -> ../card0
+platform-fb000000.gpu-card -> ../card1
+platform-fb000000.gpu-render -> ../renderD128
+/sys/class/drm/card0-HDMI-A-1: disconnected
+/sys/class/drm/card0-HDMI-A-2: disconnected
+
+===VULKAN===
+	apiVersion         = 1.4.363
+	deviceName         = Mali-G610 MC4
+	driverName         = panvk
+	driverInfo         = Mesa 27.0.0~git202610251245.e737139f66-2+armbian2~resolute
+	apiVersion         = 1.4.363
+	deviceName         = llvmpipe (LLVM 22.1.2, 128 bits)
+	driverName         = llvmpipe
+	driverInfo         = Mesa 27.0.0~git202610251245.e737139f66-2+armbian2~resolute (LLVM 22.1.2)
+
+===OPENCL===
+Platform #0: rusticl
+ `-- Device #0: Mali-G610 MC4 (Panfrost)
+
+===V4L2===
+rockchip,rk3328-vpu-dec (platform:fdb50000.video-codec): /dev/video3, /dev/media1
+rockchip,rk3588-vepu121-enc (platform:fdba0000.video-codec): /dev/video4, /dev/media2
+rockchip,rk3588-av1-vpu-dec (platform:fdc70000.video-codec): /dev/video5, /dev/media3
+rga3 (platform:rga): /dev/video0, /dev/video1
+rkvdec (platform:rkvdec): /dev/video2, /dev/media0
+
+===NET===
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+end1             DOWN
+end0             DOWN
+enP4p65s0        DOWN
+wlx0036766244bf  UP             192.168.2.141/24 fe80::236:76ff:fe62:44bf/64

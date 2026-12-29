@@ -1,0 +1,11 @@
+id: mainline-6.18
+repo: https://github.com/torvalds/linux.git
+branch: v6.18
+arch: arm64
+defconfig: defconfig
+config_fragments:
+  - config.d/00-base.fragment
+  - config.d/60-opensource-accel.fragment
+patch_dir: patches/
+accel_stack: mainline-opensource       # rockchip-bsp | mainline-opensource
+gpu_driver: panthor                    # panthor (upstream)

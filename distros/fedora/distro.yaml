@@ -1,0 +1,15 @@
+id: fedora
+releases:
+  - "43"
+  - "44"
+builder: dnf5
+containerfile: Containerfile
+selinux_bringup_mode: permissive
+hooks:
+  bootstrap: hooks/01-bootstrap.sh
+  install_kernel: hooks/02-install-kernel.sh
+  install_accel: hooks/03-install-accel.sh
+  configure_system: hooks/04-configure-system.sh
+supported_profiles:
+  - server
+  - desktop

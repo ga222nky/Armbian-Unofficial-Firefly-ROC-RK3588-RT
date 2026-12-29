@@ -1,0 +1,27 @@
+status: verified_stage0_sd
+board_id: firefly-roc-rk3588-rt
+audit_log: logs/serial/stage0-audit-20261229-145848.log
+
+soc_variant: commercial
+ram_min_gib: 15
+ethernet_ports: 3
+ethernet_drivers:
+  - st_gmac
+  - r8169
+emmc: true
+emmc_size_gb: 128
+sdcard: true
+nvme: true
+pcie_devices:
+  - "10ec:8125"
+wifi_module: "148f:7601 (mt7601u)"
+pmic: "rk806-single"
+accelerators:
+  - /dev/mali0
+  - /dev/mpp_service
+  - /dev/rga
+  - /dev/dri/renderD129
+display_connectors:
+  - HDMI-A-1
+  - HDMI-A-2
+  - DP-1

@@ -1,0 +1,6 @@
+id: uboot-mainline
+repo: https://source.denx.de/u-boot/u-boot.git
+branch: v2025.10                       # уточняется и пинуется на этапе Phase 3
+arch: arm64
+rkbin_ref: rockchip-linux/rkbin
+notes: "Upstream U-Boot with extlinux standard boot and TFTP/NFS netboot."

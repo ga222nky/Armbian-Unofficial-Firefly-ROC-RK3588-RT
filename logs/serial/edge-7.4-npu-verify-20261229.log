@@ -1,0 +1,84 @@
+# Mainline Linux 7.4.0-edge-rockchip64 Rocket NPU Verification Log
+# Board: Firefly ROC-RK3588-RT v1.0
+# Port: COM3 @ 1500000 8N1 (ttyS2)
+# Date: 2026-12-29
+
+---UNAME---
+Linux firefly-roc-rk3588-rt 7.4.0-edge-rockchip64 #1 SMP PREEMPT_DYNAMIC Sun Dec 20 20:38:16 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+---ACCEL---
+/dev/accel/:
+total 0
+drwxr-xr-x  2 root root       60 Dec 29 17:28 .
+drwxr-xr-x 18 root root     4060 Dec 29 17:28 ..
+crw-rw----  1 root render 261, 0 Dec 29 17:28 accel0
+
+/dev/dri/:
+total 0
+drwxr-xr-x  3 root root        120 Dec 29 17:28 .
+drwxr-xr-x 18 root root       4060 Dec 29 17:28 ..
+drwxr-xr-x  2 root root        100 Dec 29 17:28 by-path
+crw-rw----  1 root video  226,   0 Dec 29 17:28 card0
+crw-rw----  1 root video  226,   1 Dec 29 17:28 card1
+crw-rw----  1 root render 226, 128 Dec 29 17:28 renderD128
+---LSMOD---
+panthor               192512  0
+rocket                 40960  0
+drm_gpuvm              32768  1 panthor
+drm_exec               12288  2 drm_gpuvm,panthor
+gpu_sched              53248  2 rocket,panthor
+drm_shmem_helper       24576  1 rocket
+---REG---
+regulator.29: vdd_npu_s0 uV=700000 state=enabled
+regulator.7: vdd_gpu_s0 uV=675000 state=enabled
+---DMESG-NPU---
+[    1.053968] rk_gmac-dwmac fe1c0000.ethernet: clock input or output? (output).
+[    1.195167] rk_gmac-dwmac fe1b0000.ethernet: clock input or output? (output).
+[    2.529256] platform fdab0000.npu: Adding to iommu group 13
+[    2.529830] platform fdac0000.npu: Adding to iommu group 14
+[    2.530309] platform fdad0000.npu: Adding to iommu group 15
+[    2.817677] input: adc-keys-0 as /devices/platform/adc-keys-0/input/input0
+[    7.125882] input: rk805 pwrkey as /devices/platform/feb20000.spi/spi_master/spi2/spi2.0/rk805-pwrkey.3.auto/input/input1
+[    7.171578] [drm] Initialized rocket 0.0.0 for rknn on minor 0
+[    7.172783] rocket fdab0000.npu: Rockchip NPU core 0 version: 1179210309
+[    7.180032] rocket fdac0000.npu: Rockchip NPU core 1 version: 1179210309
+[    7.191816] rocket fdad0000.npu: Rockchip NPU core 2 version: 1179210309
+[    7.277361] input: rockchip-es8388 Headphones as /devices/platform/analog-sound/sound/card2/input2
+---DMESG-ERR---
+[    0.000000] KASLR disabled due to lack of seed
+[    1.020043] pci 0004:40:00.0: Primary bus is hard wired to 0
+[    1.048985] ahci-dwc fe230000.sata: supply ahci not found, using dummy regulator
+[    1.049027] ahci-dwc fe230000.sata: supply phy not found, using dummy regulator
+[    1.049169] platform fe230000.sata:sata-port@0: supply target not found, using dummy regulator
+[    1.049251] ahci-dwc fe230000.sata: PMPn is limited up to 5 ports
+[    1.049283] ahci-dwc fe230000.sata: masking port_map 0x1 -> 0x1
+[    1.053930] rk_gmac-dwmac fe1c0000.ethernet: supply phy not found, using dummy regulator
+[    1.053971] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: tx_delay.
+[    1.053972] rk_gmac-dwmac fe1c0000.ethernet: set tx_delay to 0x30
+[    1.053975] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: rx_delay.
+[    1.053977] rk_gmac-dwmac fe1c0000.ethernet: set rx_delay to 0x10
+[    1.195123] rk_gmac-dwmac fe1b0000.ethernet: supply phy not found, using dummy regulator
+[    1.195170] rk_gmac-dwmac fe1b0000.ethernet: Can not read property: tx_delay.
+[    1.195172] rk_gmac-dwmac fe1b0000.ethernet: set tx_delay to 0x30
+[    1.195175] rk_gmac-dwmac fe1b0000.ethernet: Can not read property: rx_delay.
+[    1.195177] rk_gmac-dwmac fe1b0000.ethernet: set rx_delay to 0x10
+[    1.356297] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier 1-0042 for /power-management@fd8d8000/power-controller/power-domain@8
+[    1.410519] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier spi2.0 for /power-management@fd8d8000/power-controller/power-domain@12
+[    1.434387] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier 1-0042 for /power-management@fd8d8000/power-controller/power-domain@8
+[    1.493313] sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    1.499314] Alternate GPT is invalid, using primary GPT.
+[    1.554076] dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
+[    1.595307] dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
+[    1.608682] GPT:Primary header thinks Alt. header is not at the end of the disk.
+[    1.608686] GPT:6692863 != 122191871
+[    1.608688] GPT:Alternate GPT header not at the end of the disk.
+[    1.608689] GPT:6692863 != 122191871
+[    1.608691] GPT: Use GNU Parted to correct GPT errors.
+[    2.521611] pci 0002:20:00.0: Primary bus is hard wired to 0
+[    2.533615] dw-apb-uart feb50000.serial: forbid DMA for kernel console
+[    5.681280] (-hwclock)[313]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    6.940040] (-hwclock)[522]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    7.105221] rockchip-i2s-tdm fddf0000.i2s: using zero-initialized flat cache, this may cause unexpected behavior
+[    7.162087] simple-amplifier headphones-amplifier: supply VCC not found, using dummy regulator
+[    7.336140] panthor fb000000.gpu: [drm] Firmware protected mode entry is not supported, ignoring
+[    7.486751] (-hwclock)[666]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    9.320099] NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030

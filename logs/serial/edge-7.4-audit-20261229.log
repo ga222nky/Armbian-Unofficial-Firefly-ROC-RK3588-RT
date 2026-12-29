@@ -1,0 +1,173 @@
+# Mainline Linux 7.4.0-edge-rockchip64 Audit Log
+# Board: Firefly ROC-RK3588-RT v1.0
+# Port: COM3 @ 1500000 8N1 (ttyS2)
+# Date: 2026-12-29
+
+---UNAME---
+Linux firefly-roc-rk3588-rt 7.4.0-edge-rockchip64 #1 SMP PREEMPT_DYNAMIC Sun Dec 20 20:38:16 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+---CMDLINE---
+root=UUID=fa6182bb-257a-481e-a3e4-184f78c0dab0 rootwait rootfstype=ext4 splash=verbose console=ttyS2,1500000  consoleblank=0 loglevel=1 ubootpart=26b18b59-666a-4e14-8c55-213459cf72c2 usb-storage.quirks= cma=256M  cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory androidboot.fwver=ddr-v1.19-ff1a08bde6,bl31-v1.48,uboot-rmbian-201-12/29/2026
+---MODEL---
+Firefly ROC-RK3588-RT
+---MEM---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       442Mi        14Gi        10Mi       514Mi        15Gi
+Swap:          7.8Gi          0B       7.8Gi
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition 7.8G   0B    5
+---LSBLK---
+NAME           SIZE TYPE FSTYPE MOUNTPOINTS
+mmcblk0      116.5G disk        
+└─mmcblk0p1    1.9G part ext4   
+mmcblk0boot0     4M disk        
+mmcblk0boot1     4M disk        
+mmcblk1       58.3G disk        
+└─mmcblk1p1   57.7G part ext4   /var/log.hdd
+                                /
+zram0          7.8G disk        [SWAP]
+zram1           50M disk        /var/log
+zram2            0B disk        
+---IP---
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+end1             DOWN           f2:5c:e7:46:b5:ba <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+end0             DOWN           f2:5c:e7:46:b5:bb <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+enP4p65s0        DOWN           5c:f8:38:70:6a:1b <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+wlx0036766244bf  DOWN           00:36:76:62:44:bf <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end1             DOWN           
+end0             DOWN           
+enP4p65s0        DOWN           
+wlx0036766244bf  DOWN           
+---LSPCI---
+0002:20:00.0 PCI bridge [0604]: Rockchip Electronics Co., Ltd RK3588 [1d87:3588] (rev 01)
+	Kernel driver in use: pcieport
+0004:40:00.0 PCI bridge [0604]: Rockchip Electronics Co., Ltd RK3588 [1d87:3588] (rev 01)
+	Kernel driver in use: pcieport
+0004:41:00.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller [10ec:8125] (rev 05)
+	Subsystem: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller [10ec:8125]
+	Kernel driver in use: r8169
+	Kernel modules: r8169
+---LSUSB---
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 148f:7601 Ralink Technology, Corp. MT7601U Wireless Adapter
+Bus 004 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 005 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 006 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Vendor Specific Class, Driver=mt7601u, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=ehci-platform/1p, 480M
+/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=ohci-platform/1p, 12M
+---DEVS---
+crw-rw---- 1 root video 238, 0 Dec 29 14:41 /dev/media0
+crw-rw---- 1 root video 238, 1 Dec 29 14:41 /dev/media1
+crw-rw---- 1 root video 238, 2 Dec 29 14:41 /dev/media2
+crw-rw---- 1 root video 238, 3 Dec 29 14:41 /dev/media3
+lrwxrwxrwx 1 root root       6 Dec 29 14:41 /dev/media-dec0 -> media0
+lrwxrwxrwx 1 root root       6 Dec 29 14:41 /dev/media-dec1 -> media1
+lrwxrwxrwx 1 root root       6 Dec 29 14:41 /dev/media-dec2 -> media2
+lrwxrwxrwx 1 root root       6 Dec 29 14:41 /dev/media-dec3 -> media3
+crw-rw---- 1 root video  81, 0 Dec 29 14:41 /dev/video0
+crw-rw---- 1 root video  81, 1 Dec 29 14:41 /dev/video1
+crw-rw---- 1 root video  81, 2 Dec 29 14:41 /dev/video2
+crw-rw---- 1 root video  81, 3 Dec 29 14:41 /dev/video3
+crw-rw---- 1 root video  81, 4 Dec 29 14:41 /dev/video4
+crw-rw---- 1 root video  81, 5 Dec 29 14:41 /dev/video5
+lrwxrwxrwx 1 root root       6 Dec 29 14:41 /dev/video-dec2 -> video2
+lrwxrwxrwx 1 root root       6 Dec 29 14:41 /dev/video-dec3 -> video3
+
+/dev/dri/:
+total 0
+drwxr-xr-x  3 root root        120 Dec 29 14:41 .
+drwxr-xr-x 17 root root       4020 Dec 29 14:41 ..
+drwxr-xr-x  2 root root        100 Dec 29 14:41 by-path
+crw-rw----  1 root video  226,   0 Dec 29 14:41 card0
+crw-rw----  1 root video  226,   1 Dec 29 14:41 card1
+crw-rw----  1 root render 226, 128 Dec 29 14:41 renderD128
+---DRM---
+card0-HDMI-A-1: disconnected
+card0-HDMI-A-2: disconnected
+---THERMAL---
+package-thermal: 38846
+bigcore0-thermal: 38846
+bigcore2-thermal: 38846
+littlecore-thermal: 39769
+center-thermal: 38846
+gpu-thermal: 38846
+npu-thermal: 38846
+---LSMOD---
+mt7601u               114688  0
+mac80211             1122304  1 mt7601u
+hantro_vpu            262144  0
+rockchip_vdec         106496  0
+rockchip_rga           36864  0
+v4l2_vp9               20480  2 rockchip_vdec,hantro_vpu
+v4l2_h264              16384  2 rockchip_vdec,hantro_vpu
+v4l2_jpeg              12288  1 hantro_vpu
+cfg80211             1032192  2 mt7601u,mac80211
+videobuf2_dma_contig    20480  3 rockchip_vdec,hantro_vpu,rockchip_rga
+v4l2_mem2mem           28672  3 rockchip_vdec,hantro_vpu,rockchip_rga
+videobuf2_dma_sg       16384  1 rockchip_rga
+videobuf2_v4l2         20480  4 rockchip_vdec,hantro_vpu,rockchip_rga,v4l2_mem2mem
+panthor               192512  0
+videodev              258048  5 rockchip_vdec,videobuf2_v4l2,hantro_vpu,rockchip_rga,v4l2_mem2mem
+videobuf2_common       53248  8 rockchip_vdec,videobuf2_dma_contig,videobuf2_v4l2,hantro_vpu,rockchip_rga,videobuf2_dma_sg,v4l2_mem2mem,videobuf2_memops
+drm_gpuvm              32768  1 panthor
+mc                     61440  6 rockchip_vdec,videodev,videobuf2_v4l2,hantro_vpu,videobuf2_common,v4l2_mem2mem
+drm_exec               12288  2 drm_gpuvm,panthor
+gpu_sched              53248  1 panthor
+phy_rockchip_samsung_hdptx    36864  6
+rockchip_rng           12288  0
+rng_core               20480  2 rockchip_rng
+r8169                 118784  0
+rockchipdrm           217088  0
+dw_hdmi_qp             28672  1 rockchipdrm
+inno_hdmi              20480  1 rockchipdrm
+dw_hdmi                49152  1 rockchipdrm
+dw_dp                  36864  1 rockchipdrm
+dw_mipi_dsi            16384  1 rockchipdrm
+dw_mipi_dsi2           16384  1 rockchipdrm
+analogix_dp            45056  1 rockchipdrm
+drm_display_helper    159744  6 rockchipdrm,dw_hdmi,inno_hdmi,analogix_dp,dw_hdmi_qp,dw_dp
+cec                    49152  2 drm_display_helper,dw_hdmi
+---DMESG---
+[    0.000000] KASLR disabled due to lack of seed
+[    1.039698] pci 0004:40:00.0: Primary bus is hard wired to 0
+[    1.068414] ahci-dwc fe230000.sata: supply ahci not found, using dummy regulator
+[    1.068453] ahci-dwc fe230000.sata: supply phy not found, using dummy regulator
+[    1.068605] platform fe230000.sata:sata-port@0: supply target not found, using dummy regulator
+[    1.068681] ahci-dwc fe230000.sata: PMPn is limited up to 5 ports
+[    1.068715] ahci-dwc fe230000.sata: masking port_map 0x1 -> 0x1
+[    1.073262] rk_gmac-dwmac fe1c0000.ethernet: supply phy not found, using dummy regulator
+[    1.073303] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: tx_delay.
+[    1.073305] rk_gmac-dwmac fe1c0000.ethernet: set tx_delay to 0x30
+[    1.073307] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: rx_delay.
+[    1.073309] rk_gmac-dwmac fe1c0000.ethernet: set rx_delay to 0x10
+[    1.214933] rk_gmac-dwmac fe1b0000.ethernet: supply phy not found, using dummy regulator
+[    1.214981] rk_gmac-dwmac fe1b0000.ethernet: Can not read property: tx_delay.
+[    1.214982] rk_gmac-dwmac fe1b0000.ethernet: set tx_delay to 0x30
+[    1.214985] rk_gmac-dwmac fe1b0000.ethernet: Can not read property: rx_delay.
+[    1.214987] rk_gmac-dwmac fe1b0000.ethernet: set rx_delay to 0x10
+[    1.455174] rockchip-pm-domain fd8d8000.power-management:power-controller: Failed to create device link (0x180) with supplier spi2.0 for /power-management@fd8d8000/power-controller/power-domain@12
+[    1.489020] dw-apb-uart feb50000.serial: forbid DMA for kernel console
+[    1.513382] sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    1.519480] Alternate GPT is invalid, using primary GPT.
+[    1.592384] dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
+[    1.632794] dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
+[    1.641336] GPT:Primary header thinks Alt. header is not at the end of the disk.
+[    1.641344] GPT:6692863 != 122191871
+[    1.641349] GPT:Alternate GPT header not at the end of the disk.
+[    1.641351] GPT:6692863 != 122191871
+[    1.641354] GPT: Use GNU Parted to correct GPT errors.
+[    2.575220] pci 0002:20:00.0: Primary bus is hard wired to 0
+[    4.739822] (-hwclock)[314]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    5.889653] (-hwclock)[522]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    6.037507] rockchip-i2s-tdm fddf0000.i2s: using zero-initialized flat cache, this may cause unexpected behavior
+[    6.114562] simple-amplifier headphones-amplifier: supply VCC not found, using dummy regulator
+[    6.335096] panthor fb000000.gpu: [drm] Firmware protected mode entry is not supported, ignoring
+[    6.403336] (-hwclock)[641]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    8.510966] NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030

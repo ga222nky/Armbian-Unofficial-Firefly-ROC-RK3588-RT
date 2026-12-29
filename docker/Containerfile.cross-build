@@ -1,0 +1,53 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN sed -i 's|http://archive.ubuntu.com/ubuntu|http://ru.archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc-aarch64-linux-gnu \
+    g++-aarch64-linux-gnu \
+    binutils-aarch64-linux-gnu \
+    device-tree-compiler \
+    u-boot-tools \
+    bc \
+    bison \
+    flex \
+    libssl-dev \
+    libelf-dev \
+    libncurses-dev \
+    python3 \
+    python3-pyelftools \
+    python3-setuptools \
+    python3-yaml \
+    swig \
+    libgnutls28-dev \
+    uuid-dev \
+    ccache \
+    git \
+    rsync \
+    make \
+    patch \
+    kmod \
+    cpio \
+    zstd \
+    lz4 \
+    xz-utils \
+    dosfstools \
+    e2fsprogs \
+    fdisk \
+    parted \
+    gdisk \
+    mtools \
+    curl \
+    ca-certificates \
+    jq \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV ARCH=arm64 \
+    CROSS_COMPILE=aarch64-linux-gnu- \
+    CCACHE_DIR=/ccache \
+    PATH=/usr/lib/ccache:$PATH
+
+WORKDIR /workspace

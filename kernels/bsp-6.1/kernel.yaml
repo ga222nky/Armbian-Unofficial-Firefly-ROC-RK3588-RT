@@ -1,0 +1,10 @@
+id: bsp-6.1
+repo: https://github.com/armbian/linux-rockchip.git
+branch: rk-6.1-rkr5.1
+arch: arm64
+defconfig: rockchip_linux_defconfig
+config_fragments:
+  - config.d/00-base.fragment
+patch_dir: patches/
+accel_stack: rockchip-bsp              # rockchip-bsp | mainline-opensource
+gpu_driver: panthor                    # panthor | mali_kbase

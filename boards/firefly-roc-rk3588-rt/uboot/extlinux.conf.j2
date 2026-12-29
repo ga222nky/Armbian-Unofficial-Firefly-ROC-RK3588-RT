@@ -1,0 +1,23 @@
+menu title RK3588 Linux Forge — {{ board_name }}
+timeout 30
+default default
+
+label default
+    menu label Default ({{ kernel_label }})
+    kernel /Image
+    fdt /{{ dtb_file }}
+    {% if initrd_file %}initrd /{{ initrd_file }}{% endif %}
+    append root=PARTUUID={{ root_partuuid }} rootwait rw console=ttyS2,1500000n8 earlycon=uart8250,mmio32,0xfeb50000 {{ extra_cmdline | default('') }}
+
+label test
+    menu label Test Kernel (Image.test)
+    kernel /Image.test
+    fdt /{{ dtb_test_file | default(dtb_file) }}
+    {% if initrd_test_file %}initrd /{{ initrd_test_file }}{% endif %}
+    append root=PARTUUID={{ root_partuuid }} rootwait rw console=ttyS2,1500000n8 earlycon=uart8250,mmio32,0xfeb50000 {{ test_cmdline | default('') }}
+
+label recovery
+    menu label Recovery (earlycon, single-user debug)
+    kernel /Image
+    fdt /{{ dtb_file }}
+    append root=PARTUUID={{ root_partuuid }} rootwait rw console=ttyS2,1500000n8 earlycon=uart8250,mmio32,0xfeb50000 loglevel=7 systemd.unit=rescue.target
