@@ -24,9 +24,12 @@
 В папке [upstream-armbian/](file:///c:/ai_projects/linux_works/upstream-armbian/) уже лежат готовые файлы с вашим `BOARD_MAINTAINER="ga222nky"` и `Signed-off-by: ga222nky <gmnie@ya.ru>`:
 
 - `upstream-armbian/armbian-build/config/boards/firefly-roc-rk3588-rt.csc`
+  - `BOARD_NAME="ROC-RK3588-RT"` (без дублирования вендора `Firefly`);
   - только ветка **`edge`** (mainline Linux 7.4), так как в `armbian/build/patch/kernel/rk35xx-vendor-6.1/README.md` запрещено класть патчи (их принимают напрямую в `armbian/linux-rockchip`);
-  - `DEFAULT_CONSOLE` не форсируется в `"serial"` (совместимость с HDMI + UART2), `SERIALCON="ttyS2"`.
+  - используются значения Armbian по умолчанию: удалены `OVERLAY_PREFIX_BOARD`, `FULL_DESKTOP`, `BOOT_LOGO` и `SERIALCON`.
 - `upstream-armbian/armbian-build/patch/kernel/archive/rockchip64-7.4/board-firefly-roc-rk3588-rt-enable-npu.patch`
+  - `vdd_npu_s0` (`rk8602@42`) без `regulator-always-on;` (сохранён `regulator-boot-on;`); проверено на живой плате на `7.4.0-edge-rockchip64`: `vdd_npu_s0 use=1` вместо `2`, все `npu*` домены питания в `off-0`/`suspended` в простое;
+  - результат Teflon (`MobileNet v1 quant`, 50 runs / 10 warmup / 4T): `4.46 ms / 224.1 FPS` (`4.00×` vs CPU `17.84 ms / 56.0 FPS`), `Top-1 736/736 match=True`, `Top-5 5/5`, `28/31` ops offloaded; повторный цикл OFF->ON->OFF run #2 стабилен (`7.17 ms / 139.5 FPS`, `Top-1 match=True`), 0 ошибок Rocket/IOMMU/rk8602; лог: `logs/serial/resolute-edge-7.4-npu-no-always-on-20261231.log`.
 - `upstream-armbian/PR-TEMPLATE-armbian-build.md` — готовый текст Pull Request для `armbian/build` по официальному шаблону.
 - `upstream-armbian/PR-TEMPLATE-armbian-github-io.md` — готовый текст Pull Request для `armbian/armbian.github.io`.
 
